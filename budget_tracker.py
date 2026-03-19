@@ -22,61 +22,6 @@ class Transaction:
 
 
 #maybe change name to RemoveTransaction later.
-class RemoveData:
-    def _init_(self, budget, filename):
-        self.budget = budget
-        self.filename = filename
-
-    def remove_by_description(self):
-        description = input("Enter transaction description: ")
-        
-        matches = [t for t in self.budget.transactions if t.description.lower()==description.lower()]
-        #this is a list comprehension 
-        #for every transaction in the budget objects transactions array, if the lowercase description of that transaction matches the lowercase description provided by user input then place the transaction into the matches array.
-        if not matches:
-            print("No matches found.")
-            return
-
-        print("Matches found")
-        for t in matches:
-            print(t.display)
-        #displays the matching transactions in the terminal    
-        #for now display creates a formatted string, i'd like to make it so it displays a drop down of potential matches the user can select from
-#How to turn inputs into buttons?
-        if input("Delete all? (y/n)?: ").lower()== "y":
-            self.budget.transactions = [t for t in self.budget.transactions if t.description.lower()!= description.lower()]
-            self._resave()
-            #_resave() is a developer defined method defined later in the RemoveData object.
-
-            print("Deleted")
-
-    def remove_by_datetime(self):
-        date = input("Enter date (YYYY-MM-DD): ")
-        matches = [t for t in self.budget.transactions if t.date == date]
-
-        if not matches:
-            print("No matches found.")
-            return
-        print("Matches founds.")
-        for t in matches:
-            print(t.display)
-    
-        if input("Delete all? (y/n)").lower( )== "y":
-            self.budget. transactions = [t for t in self.budget.transactions if t.date != date]
-            self._resave()
-
-            print("Deleted.")
-        #add matching and confirmation logic here
-        #same structure as above
-
-    def _resave(self):
-        with open(self.filename, 'w', newline = "") as file:
-            writer = csv.writer(file)
-            writer.writerow(['Date', 'Description', 'Amount'])
-            for t in self.budget.transactions:
-                writer.writerow([t.date, t.description, t.amount])
-
-
 
 
 
@@ -92,9 +37,12 @@ class Budget:
     
     def input_transaction_loop(self, filename = FILENAME):
         while True:
+            if input("Would you like to add a transaction? (y/n): ").lower() != 'y':
+                break
             #i remember this function was changed and was "broken up" like we discussed yesterday. I still don't get why.
-            date = input("Enter date (YYYY-MM-DD): ")
-            description = input("Enter description: ")
+            date = input("Enter date (YYYY-MM-DD): ") #I want to make it so that this applies the proper formatting automatically regardless of user attempts/mistakes.
+            #Already had an error with above code it allowed me to put in 2026-18-2026 which means it is accepting year values for the day. There needs to be character limits and number specificity.
+            description = input("Enter description: ") #input prompt needs more specificity. What description? 
             amount = float(input("Enter amount: "))
             self.add_transaction(date, description, amount)
             self.save_to_csv(filename)
@@ -144,14 +92,78 @@ class Budget:
         except FileNotFoundError:
             print(f"Error: {filename} not found.")
 
+
+
+class RemoveData:
+    def __init__(self, budget, filename):
+        self.budget = budget
+        self.filename = filename
+
+    #def remove_all_transactions(self, budget):
+
+
+    def remove_by_description(self):
+        description = input("Enter transaction description: ")
+        
+        matches = [t for t in self.budget.transactions if t.description.lower()==description.lower()]
+        #this is a list comprehension 
+        #for every transaction in the budget objects transactions array, if the lowercase description of that transaction matches the lowercase description provided by user input then place the transaction into the matches array.
+        if not matches:
+            print("No matches found.")
+            return
+
+        print("Matches found")
+        for t in matches:
+            print(t.display())
+        #displays the matching transactions in the terminal    
+        #for now display creates a formatted string, i'd like to make it so it displays a drop down of potential matches the user can select from
+#How to turn inputs into buttons?
+#why isn't this input stored in a variable...when does it show up to user?
+        #delete_all_matches = input("Delete all? (y/n)?: ")
+        if input("Delete all? (y/n)?: ").lower()== "y":
+            self.budget.transactions = [t for t in self.budget.transactions if t.description.lower()!= description.lower()]
+            self._resave()
+            #_resave() is a developer defined method defined later in the RemoveData object.
+
+            print("Deleted")
+
+    def remove_by_datetime(self):
+        date = input("Enter date (YYYY-MM-DD): ")
+        matches = [t for t in self.budget.transactions if t.date == date]
+
+        if not matches:
+            print("No matches found.")
+            return
+        print("Matches founds.")
+        for t in matches:
+            print(t.display())
+    
+        if input("Delete all? (y/n)").lower( )== "y":
+            self.budget. transactions = [t for t in self.budget.transactions if t.date != date]
+            self._resave()
+
+            print("Deleted.")
+        #add matching and confirmation logic here
+        #same structure as above
+        #where is filename passed from?
+    def _resave(self):
+        with open(self.filename, 'w', newline = "") as file:
+            writer = csv.writer(file)
+            writer.writerow(['Date', 'Description', 'Amount'])
+            for t in self.budget.transactions:
+                writer.writerow([t.date, t.description, t.amount])
 # Example usage
 
 
 if __name__ == "__main__":
     my_budget = Budget()
     my_budget.load_from_csv(FILENAME)
-    my_budget.input_transaction_loop()
+    my_budget.remove_transaction (0)
+    my_budget.save_to_csv(FILENAME)
     my_budget.display_transactions()
+    my_budget.input_transaction_loop()
+    
+   
 
 
 '''''
