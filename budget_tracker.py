@@ -36,16 +36,22 @@ class Budget:
         self.transactions.append(new_transaction)
     
     def input_transaction_loop(self, filename = FILENAME):
+
+        input_transaction_confirm= input("would you like to add a transaction?(y/n)").lower()
+
         while True:
-            if input("Would you like to add a transaction? (y/n): ").lower() != 'y':
+            if input_transaction_confirm == 'n':
                 break
-            #i remember this function was changed and was "broken up" like we discussed yesterday. I still don't get why.
-            date = input("Enter date (YYYY-MM-DD): ") #I want to make it so that this applies the proper formatting automatically regardless of user attempts/mistakes.
-            #Already had an error with above code it allowed me to put in 2026-18-2026 which means it is accepting year values for the day. There needs to be character limits and number specificity.
-            description = input("Enter description: ") #input prompt needs more specificity. What description? 
-            amount = float(input("Enter amount: "))
-            self.add_transaction(date, description, amount)
-            self.save_to_csv(filename)
+            if input_transaction_confirm == 'y':
+            # i want to replace the above code with a menu
+            #NECCESSARY menu options?: add transaction, remove transaction (which branches into remove by datetime, and remove by description)
+           
+                date = input("Enter date (YYYY-MM-DD): ") #I want to make it so that this applies the proper formatting automatically regardless of user attempts/mistakes.
+                #Already had an error with above code it allowed me to put in 2026-18-2026 which means it is accepting year values for the day. There needs to be character limits and number specificity.
+                description = input("Enter description: ") #input prompt needs more specificity. What description? 
+                amount = float(input("Enter amount: "))
+                self.add_transaction(date, description, amount)
+                self.save_to_csv(filename)
 
             if input("Add another? (y/n): ").lower() != 'y':
                 break
@@ -158,10 +164,16 @@ class RemoveData:
 if __name__ == "__main__":
     my_budget = Budget()
     my_budget.load_from_csv(FILENAME)
-    my_budget.remove_transaction (0)
+    #my_budget.remove_transaction (0)
     my_budget.save_to_csv(FILENAME)
     my_budget.display_transactions()
     my_budget.input_transaction_loop()
+    #need a button to flip transaction loop from true to false that will be my add transaction button eventually
+
+
+#if my_budget.transactions == False:
+
+
     
    
 
