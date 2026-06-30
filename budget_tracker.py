@@ -46,10 +46,10 @@ class Budget:
             # i want to replace the above code with a menu
             #NECCESSARY menu options?: add transaction, remove transaction (which branches into remove by datetime, and remove by description)
            
-                date = input("Enter date (YYYY-MM-DD): ") #I want to make it so that this applies the proper formatting automatically regardless of user attempts/mistakes.
+                date = input("Enter date (MM-DD-YYYY): ") #I want to make it so that this applies the proper formatting automatically regardless of user attempts/mistakes.
                 #Already had an error with above code it allowed me to put in 2026-18-2026 which means it is accepting year values for the day. There needs to be character limits and number specificity.
                 description = input("Enter description: ") #input prompt needs more specificity. What description? 
-                amount = float(input("Enter amount: "))
+                amount = float(input("Enter amount:$ "))
                 self.add_transaction(date, description, amount)
                 self.save_to_csv(filename)
 
