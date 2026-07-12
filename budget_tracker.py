@@ -21,7 +21,7 @@ class Transaction:
 
 
 
-#maybe change name to RemoveTransaction later.
+#maybe change name to RemoveTransaction later. *Consider removing this comment*
 
 
 
