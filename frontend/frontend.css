@@ -3,5 +3,20 @@
     flex-direction: column;
     gap: 10px;
     max-width: 300px;
-    border: 3px solid blue;
+    border: 2px solid rgba(8, 80, 93, 0.5);
+    background-color: rgba(2, 91, 39, 0.7) ;
+    box-shadow: 10px 5px 5px rgb(11, 27, 33,0.3);
+    padding: 5px; 
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    height: 100vh;
+    background-image: url(https://images.pexels.com/photos/13203900/pexels-photo-13203900.jpeg);
+    background-size: cover;
+    background-position: center;
+    padding: 0px;
+
 }
