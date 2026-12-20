@@ -2,10 +2,18 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 #importing my budget class and FILENAME variable from my base budget_tracker file.
 from budget_tracker import Budget, FILENAME
+from fastapi.middleware.cors import CORSMiddleware
 
 #initializing fastAPI
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 #cREATE A bUDGET INSTANCE AND LOAD EXISTING TRANSACTIONS FROM csv
 my_budget = Budget()
 my_budget.load_from_csv(FILENAME)
@@ -41,6 +49,13 @@ def add_transaction(transaction : TransactionInput): #
     return {"message" : "Transaction added successfully"}
 
 # NEW ENDPOINT: Retrieve all transactions
+
+# NEW ENDPOINT: Remove all transactions
+
+@app.delete("/transactions")
+def delete_all_transactions():
+    my_budget.remove_all_transactions(FILENAME)
+    return {"message": "All transactions deleted"}
 
 #retrieve transaction through get 
 

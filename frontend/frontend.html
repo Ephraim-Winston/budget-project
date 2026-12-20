@@ -3,12 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="frontend.js" defer></script>
+    <link rel="stylesheet" href="frontend.css">
+
     <title>Document</title>
 </head>
 <body>
-    <!--form creation research later. Button should most likely be part of a form the form should contain input that the button submits-->
-    <button type= button  >
-        Add Transaction 
-    </button>
+    <form class = "form-column">
+<!--my form needs to take in 3 inputs before adding the transaction: date, description, amount. I'd rather keep them separate inputs rather than a refreshing one for clarity-->
+    <!--Inputs need restriction and auto formatting 
+    need to validate the number of digits entered for the date.
+    automatically place slashes after approapriate digits inputs
+    don't allow user spaces or dashes to be applied.
+    STRETCH: attach a calendar they can click through as alternative for typed input -->
+        <label for="date-input ">Date</label>
+        <div>
+            <input 
+                id= "date-input" 
+                name= "date"
+                type= "text"
+                inputmode= "numeric"
+                placeholder= "MM/DD/YYYY"
+                maxlength= "10"
+                required 
+
+            >
+            <!--required means that it is a required input to submit the form??-->
+            <button type="button" id = "date-picker-button" aria-label="Choose date">
+                Choose Date
+            </button>
+            <input type="date-picker" type="date" hidden> <!--why hidden?? What does that do?-->
+
+        </div>
+
+
+        <label for="description-input">Description</label>
+        <input 
+            id= "description-input" 
+            type="text"
+            required
+        >
+
+        <label for="amount-input">Amount</label>
+        <input 
+            id= "amount-input" 
+            type="number"
+            type="number"
+            step="0.01"
+            required
+            >
+        <button  type= "submit"  >
+            Add Transaction 
+        </button>
+        <button  id= "delete-all-button" type= "button"  >
+            Delete All Transactions
+        </button>
+
+    </form>
 </body>
 </html>

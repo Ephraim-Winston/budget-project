@@ -63,6 +63,10 @@ class Budget:
             del self.transactions[index]
             #after taking in a number/index as an argument delete the transaction at the provided index inside of self.transactions
 
+    def remove_all_transactions(self,filename):
+        self.transactions.clear()
+        self.save_to_csv(filename)
+
     def calculate_balance(self):
         #function does not take in any arguments...interesting. other than self which "isn't a parameter".
         return sum([transaction.amount for transaction in self.transactions])
